@@ -1,14 +1,12 @@
 # Trust audit of a pediatric chest X-ray classifier
 
-[![tests](https://github.com/pietromarcogallo/pneumoniamnist-trust-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/pietromarcogallo/pneumoniamnist-trust-audit/actions/workflows/tests.yml)
-
 Calibrated on the validation split for 90% coverage, the conformal prediction sets of this ResNet-18
 cover **46% of the healthy children** in the test split. This repository shows why. It also audits
 three more trust properties in the same setting: whether Grad-CAM maps flag uncertain or wrong outputs,
 whether uncertainty notices a backdoor planted in the training data, and how much the network reveals
 about its training images.
 
-![Coverage of the 90% conformal sets by class](results/figures/coverage_by_class.png)
+![Coverage of the 90% conformal sets by class](pneumoniamnist-trust-audit/results/figures/coverage_by_class.png)
 
 ## Setup
 
@@ -45,11 +43,11 @@ least 0.955), the network decides on 84.6% of test images and abstains on 15.4% 
 are wrong, and 49 of those 51 errors are healthy children labelled *pneumonia*: the cases the shift
 creates and the conformal rule does not catch.
 
-Notebook: [`01_conformal_under_shift_and_gradcam.ipynb`](notebooks/01_conformal_under_shift_and_gradcam.ipynb)
+Notebook: [`01_conformal_under_shift_and_gradcam.ipynb`](pneumoniamnist-trust-audit/notebooks/01_conformal_under_shift_and_gradcam.ipynb)
 
 ### 2. The spread of a Grad-CAM map re-expresses the logit; it does not flag errors
 
-![Grad-CAM entropy against the logit of the predicted class](results/figures/gradcam_entropy.png)
+![Grad-CAM entropy against the logit of the predicted class](pneumoniamnist-trust-audit/results/figures/gradcam_entropy.png)
 
 The intuition was that uncertain outputs would come with diffuse, less anatomical maps. The data show
 the opposite. Confident predictions have the *more* diffuse maps (correlation between map entropy and
@@ -59,7 +57,7 @@ whether the output is right (partial correlation with correctness 0.10, p = 0.01
 
 The reason is mechanical. With global average pooling and a single linear head, Grad-CAM reduces to
 CAM, ReLU(Σ_c w_kc A_c), and the spatial mean of Σ_c w_kc A_c is the logit minus its bias
-([`tests/test_cams.py`](tests/test_cams.py) checks both facts). A large logit makes the map positive
+([`tests/test_cams.py`](pneumoniamnist-trust-audit/tests/test_cams.py) checks both facts). A large logit makes the map positive
 almost everywhere, hence diffuse after the ReLU and the normalisation. The map's spread is largely the
 logit in another form, so it cannot add an independent signal about the errors conformal prediction
 misses. The control agrees: EigenCAM, which uses neither the gradients nor the head, shows no link with
@@ -89,7 +87,7 @@ halves the contrast of a small trigger, and the triggered images become the unce
 the rule would separate them, but choosing the direction needs triggered examples, which a defender
 does not have.
 
-Notebook: [`02_backdoor_vs_uncertainty.ipynb`](notebooks/02_backdoor_vs_uncertainty.ipynb)
+Notebook: [`02_backdoor_vs_uncertainty.ipynb`](pneumoniamnist-trust-audit/notebooks/02_backdoor_vs_uncertainty.ipynb)
 
 ### 4. Membership inference: the shift inflates the measured leak
 
@@ -113,7 +111,7 @@ log p(true label) is an increasing function of the logit margin, so the ranking 
 move. A global threshold is a weak attack; per-example calibrated attacks such as LiRA (Carlini et al.,
 2022) measure more, so these numbers are a lower bound on the leak.
 
-Notebook: [`03_membership_inference.ipynb`](notebooks/03_membership_inference.ipynb)
+Notebook: [`03_membership_inference.ipynb`](pneumoniamnist-trust-audit/notebooks/03_membership_inference.ipynb)
 
 ## Repository layout
 
