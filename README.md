@@ -156,11 +156,7 @@ python scripts/backdoor.py --out-dir results/rerun
 PMNIST_RESULTS=results/rerun python scripts/run_notebooks.py
 ```
 
-A retrained network is a different network: expect numbers close to, not equal to, those above. The
-published weights are attached to the [v1.0 release](https://github.com/pietromarcogallo/pneumoniamnist-trust-audit/releases/tag/v1.0)
-as `resnet18_pneumoniamnist_224.pt` (SHA-256 `101018c1f4a843fbbf6baaead381e6fb7b55a25453b467754357d359caf8813b`).
-`scripts/export.py --weights` regenerates `logits.npz` and `cam_stats.npz` from them; on CPU the
-logits agree with the original Apple MPS run to within 1e-5, and every number above is unchanged.
+A retrained network is a different network: expect numbers close to, not equal to, those above.
 
 ## Limitations
 
