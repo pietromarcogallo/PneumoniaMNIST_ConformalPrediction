@@ -1,0 +1,14 @@
+# Versions used to run the notebooks and the tests (Python 3.13).
+# The published network was trained once on Apple MPS; that PyTorch version was not recorded.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pandas==3.1.2
+matplotlib==3.11.2
+torch==2.15.0
+torchvision==0.29.2
+medmnist==3.0.2
+pytest==9.2.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

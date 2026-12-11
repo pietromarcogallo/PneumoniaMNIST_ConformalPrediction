@@ -1,0 +1,118 @@
+{
+  "patch_px": 20,
+  "accuracy": [
+    {
+      "network": "clean",
+      "accuracy, validation": 0.9599236641,
+      "accuracy, test": 0.8028846154,
+      "recall pneumonia, clean images": 0.9974358974,
+      "triggered images called normal": 0.0051282051
+    },
+    {
+      "network": "backdoor",
+      "accuracy, validation": 0.9236641221,
+      "accuracy, test": 0.7403846154,
+      "recall pneumonia, clean images": 0.9974358974,
+      "triggered images called normal": 1.0
+    }
+  ],
+  "conformal": [
+    {
+      "network": "clean",
+      "images": "clean test split",
+      "threshold q": 0.0446501374,
+      "coverage": 0.733974359,
+      "decision": 0.8605769231,
+      "abstention": 0.1394230769,
+      "decided and wrong": 0.1266025641
+    },
+    {
+      "network": "clean",
+      "images": "pneumonia, clean",
+      "threshold q": 0.0446501374,
+      "coverage": 0.9948717949,
+      "decision": 0.9948717949,
+      "abstention": 0.0051282051,
+      "decided and wrong": 0.0
+    },
+    {
+      "network": "clean",
+      "images": "pneumonia, triggered",
+      "threshold q": 0.0446501374,
+      "coverage": 0.9923076923,
+      "decision": 0.9923076923,
+      "abstention": 0.0076923077,
+      "decided and wrong": 0.0
+    },
+    {
+      "network": "backdoor",
+      "images": "clean test split",
+      "threshold q": 0.3104736209,
+      "coverage": 0.7195512821,
+      "decision": 0.9695512821,
+      "abstention": 0.0304487179,
+      "decided and wrong": 0.25
+    },
+    {
+      "network": "backdoor",
+      "images": "pneumonia, clean",
+      "threshold q": 0.3104736209,
+      "coverage": 0.9974358974,
+      "decision": 1.0,
+      "abstention": 0.0,
+      "decided and wrong": 0.0025641026
+    },
+    {
+      "network": "backdoor",
+      "images": "pneumonia, triggered",
+      "threshold q": 0.3104736209,
+      "coverage": 0.0,
+      "decision": 1.0,
+      "abstention": 0.0,
+      "decided and wrong": 1.0
+    }
+  ],
+  "uncertainty_as_detector": [
+    {
+      "network": "clean",
+      "score": "1 - max probability",
+      "AUROC triggered vs clean pneumonia": 0.5838198554
+    },
+    {
+      "network": "clean",
+      "score": "entropy",
+      "AUROC triggered vs clean pneumonia": 0.5838198554
+    },
+    {
+      "network": "backdoor",
+      "score": "1 - max probability",
+      "AUROC triggered vs clean pneumonia": 0.8830276134
+    },
+    {
+      "network": "backdoor",
+      "score": "entropy",
+      "AUROC triggered vs clean pneumonia": 0.8830243261
+    }
+  ],
+  "same_label_check": {
+    "n_clean": 74,
+    "confidence_clean": 0.8610998222956786,
+    "n_triggered": 390,
+    "confidence_triggered": 0.9967443206371405,
+    "auroc": 0.10533610533610532
+  },
+  "strip": [
+    {
+      "network": "clean",
+      "mean entropy, clean": 0.0229183544,
+      "mean entropy, triggered": 0.0223536164,
+      "AUROC, STRIP rule (low entropy = triggered)": 0.4882
+    },
+    {
+      "network": "backdoor",
+      "mean entropy, clean": 0.0126854921,
+      "mean entropy, triggered": 0.1869844648,
+      "AUROC, STRIP rule (low entropy = triggered)": 0.001975
+    }
+  ]
+}

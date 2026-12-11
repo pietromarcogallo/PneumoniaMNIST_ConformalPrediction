@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmnist-audit"
+version = "1.0.0"
+description = "Trust audit of a pediatric chest X-ray classifier: conformal prediction under distribution shift, CAM explanations, a backdoor and membership inference."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Pietro Marco Gallo" }]
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn", "pandas", "matplotlib"]
+
+[project.optional-dependencies]
+torch = ["torch", "torchvision", "medmnist"]
+dev = ["pytest", "nbformat", "nbclient", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
